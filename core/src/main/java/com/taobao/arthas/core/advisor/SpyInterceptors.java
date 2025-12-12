@@ -1,6 +1,6 @@
 package com.taobao.arthas.core.advisor;
 
-import java.arthas.SpyAPI;
+import com.taobao.arthas.spy.SpyAPI;
 
 import com.alibaba.bytekit.asm.binding.Binding;
 import com.alibaba.bytekit.asm.interceptor.annotation.AtEnter;
@@ -43,7 +43,7 @@ public class SpyInterceptors {
     }
 
     public static class SpyTraceInterceptor1 {
-        @AtInvoke(name = "", inline = true, whenComplete = false, excludes = {"java.arthas.SpyAPI", "java.lang.Byte"
+        @AtInvoke(name = "", inline = true, whenComplete = false, excludes = {"com.taobao.arthas.spy.SpyAPI", "java.lang.Byte"
                 , "java.lang.Boolean"
                 , "java.lang.Short"
                 , "java.lang.Character"
@@ -58,7 +58,7 @@ public class SpyInterceptors {
     }
     
     public static class SpyTraceInterceptor2 {
-        @AtInvoke(name = "", inline = true, whenComplete = true, excludes = {"java.arthas.SpyAPI", "java.lang.Byte"
+        @AtInvoke(name = "", inline = true, whenComplete = true, excludes = {"com.taobao.arthas.spy.SpyAPI", "java.lang.Byte"
                 , "java.lang.Boolean"
                 , "java.lang.Short"
                 , "java.lang.Character"
@@ -73,7 +73,7 @@ public class SpyInterceptors {
     }
     
     public static class SpyTraceInterceptor3 {
-        @AtInvokeException(name = "", inline = true, excludes = {"java.arthas.SpyAPI", "java.lang.Byte"
+        @AtInvokeException(name = "", inline = true, excludes = {"com.taobao.arthas.spy.SpyAPI", "java.lang.Byte"
                 , "java.lang.Boolean"
                 , "java.lang.Short"
                 , "java.lang.Character"
@@ -112,3 +112,4 @@ public class SpyInterceptors {
     }
 
 }
+

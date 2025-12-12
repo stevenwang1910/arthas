@@ -1,6 +1,6 @@
 package com.taobao.arthas.agent.attach;
 
-import java.arthas.SpyAPI;
+import com.taobao.arthas.spy.SpyAPI;
 import java.io.File;
 import java.lang.instrument.Instrumentation;
 import java.net.URL;
@@ -77,7 +77,7 @@ public class ArthasAgent {
     public void init() throws IllegalStateException {
         // 尝试判断arthas是否已在运行，如果是的话，直接就退出
         try {
-            Class.forName("java.arthas.SpyAPI"); // 加载不到会抛异常
+            Class.forName("com.taobao.arthas.spy.SpyAPI"); // 加载不到会抛异常
             if (SpyAPI.isInited()) {
                 return;
             }
@@ -155,3 +155,4 @@ public class ArthasAgent {
         this.errorMessage = errorMessage;
     }
 }
+

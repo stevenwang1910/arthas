@@ -1,0 +1,12 @@
+Manifest-Version: 1.0
+Created-By: Maven Archiver 3.5.0
+Build-Jdk-Spec: 25
+Agent-Class: com.taobao.arthas.agent334.AgentBootstrap
+Can-Redefine-Classes: true
+Can-Retransform-Classes: true
+Implementation-Title: arthas-agent
+Implementation-Version: 4.1.3
+Premain-Class: com.taobao.arthas.agent334.AgentBootstrap
+Specification-Title: arthas-agent
+Specification-Version: 4.1.3
+
