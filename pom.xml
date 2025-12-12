@@ -71,6 +71,7 @@
         <module>testcase</module>
         <module>site</module>
         <module>packaging</module>
+        <module>arthas-lite</module>
         <!-- <module>labs/arthas-grpc-web-proxy</module>
         <module>labs/cluster-management/native-agent</module>
         <module>labs/cluster-management/native-agent-management-web</module>
@@ -92,6 +93,7 @@
         <project.build.outputTimestamp>2020-09-27T15:10:43Z</project.build.outputTimestamp>
         <lifecycle-mapping.version>1.0.0</lifecycle-mapping.version>
         <netty-bom.version>4.1.128.Final</netty-bom.version>
+        <middleware.cli.version>1.0.4</middleware.cli.version>
     </properties>
 
     <dependencyManagement>

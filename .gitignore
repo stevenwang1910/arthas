@@ -13,7 +13,7 @@
 core/src/main/resources/com/taobao/arthas/core/res/version
 tunnel-server/src/main/resources/static
 **/*.orig
-
+core/temp/*
 site/src/site/sphinx/_build
 site/src/site/sphinx/en/_build
 

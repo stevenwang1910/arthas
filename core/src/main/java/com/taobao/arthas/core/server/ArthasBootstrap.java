@@ -1,6 +1,6 @@
 package com.taobao.arthas.core.server;
 
-import java.arthas.SpyAPI;
+import com.taobao.arthas.spy.SpyAPI;
 import java.io.File;
 import java.io.IOException;
 import java.lang.instrument.Instrumentation;
@@ -202,7 +202,7 @@ public class ArthasBootstrap {
         Class<?> spyClass = null;
         if (parent != null) {
             try {
-                spyClass =parent.loadClass("java.arthas.SpyAPI");
+                spyClass =parent.loadClass("com.taobao.arthas.spy.SpyAPI");
             } catch (Throwable e) {
                 // ignore
             }

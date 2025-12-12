@@ -1,6 +1,6 @@
 package com.taobao.arthas.core.advisor;
 
-import java.arthas.SpyAPI.AbstractSpy;
+import com.taobao.arthas.spy.SpyAPI.AbstractSpy;
 import java.util.List;
 
 import com.alibaba.arthas.deps.org.slf4j.Logger;

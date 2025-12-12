@@ -1,4 +1,4 @@
-package java.arthas;
+package com.taobao.arthas.spy;
 
 /**
  * <pre>
@@ -110,8 +110,8 @@ public class SpyAPI {
         }
 
         @Override
-        public void atExceptionExit(Class<?> clazz, String methodInfo, Object target, Object[] args,
-                Throwable throwable) {
+        public void atExceptionExit(Class<?> clazz, String methodInfo, Object target,
+                Object[] args, Throwable throwable) {
         }
 
         @Override

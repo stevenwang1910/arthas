@@ -3,7 +3,7 @@ package com.taobao.arthas.core.advisor;
 import static com.taobao.arthas.core.util.ArthasCheckUtils.isEquals;
 import static java.lang.System.arraycopy;
 
-import java.arthas.SpyAPI;
+import com.taobao.arthas.spy.SpyAPI;
 import java.io.File;
 import java.io.IOException;
 import java.lang.instrument.ClassFileTransformer;
@@ -228,7 +228,7 @@ public class Enhancer implements ClassFileTransformer {
             LocationFilter invokeBeforeFilter = new InvokeCheckLocationFilter(Type.getInternalName(SpyAPI.class),
                     "atBeforeInvoke", LocationType.INVOKE);
             LocationFilter invokeAfterFilter = new InvokeCheckLocationFilter(Type.getInternalName(SpyAPI.class),
-                    "atInvokeException", LocationType.INVOKE_COMPLETED);
+                    "atAfterInvoke", LocationType.INVOKE_COMPLETED);
             LocationFilter invokeExceptionFilter = new InvokeCheckLocationFilter(Type.getInternalName(SpyAPI.class),
                     "atInvokeException", LocationType.INVOKE_EXCEPTION_EXIT);
             groupLocationFilter.addFilter(invokeBeforeFilter);

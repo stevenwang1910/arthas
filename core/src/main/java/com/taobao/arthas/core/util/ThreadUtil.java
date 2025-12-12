@@ -7,7 +7,7 @@ import com.taobao.arthas.core.command.model.ThreadNode;
 import com.taobao.arthas.core.command.model.ThreadVO;
 import com.taobao.arthas.core.view.Ansi;
 
-import java.arthas.SpyAPI;
+import com.taobao.arthas.spy.SpyAPI;
 import java.lang.management.*;
 import java.lang.reflect.Method;
 import java.util.*;
@@ -371,13 +371,23 @@ abstract public class ThreadUtil {
      * com.taobao.arthas.core.command.monitor200.StackAdviceListener.before(StackAdviceListener.java:33),
      * com.taobao.arthas.core.advisor.AdviceListenerAdapter.before(AdviceListenerAdapter.java:49),
      * com.taobao.arthas.core.advisor.SpyImpl.atEnter(SpyImpl.java:42),
-     * java.arthas.SpyAPI.atEnter(SpyAPI.java:40),
+     * com.taobao.arthas.spy.SpyAPI.atEnter(SpyAPI.java:40),
      * demo.MathGame.print(MathGame.java), demo.MathGame.run(MathGame.java:25),
      * demo.MathGame.main(MathGame.java:16)
      * </pre>
      */
     private static int MAGIC_STACK_DEPTH = 0;
 
+    /**
+     * com.taobao.arthas.spy.SpyAPI.atEnter(SpyAPI.java:40),
+     * com.example.TestClass.testMethod(TestClass.java:100),
+     * ...
+     * 
+     * So we need to find the index of the SpyAPI in the stack trace and add 1 to get the depth.
+     * 
+     * @param stackTraceElementArray the stack trace array
+     * @return the depth of the user's code from the SpyAPI call
+     */
     private static int findTheSpyAPIDepth(StackTraceElement[] stackTraceElementArray) {
         if (MAGIC_STACK_DEPTH > 0) {
             return MAGIC_STACK_DEPTH;
@@ -497,3 +507,4 @@ abstract public class ThreadUtil {
     }
 
 }
+
